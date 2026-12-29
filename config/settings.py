@@ -17,7 +17,10 @@ class Settings:
 
 
 def load_settings() -> Settings:
-    ollama_url = os.environ.get("AI3D_OLLAMA_URL", "http://localhost:11434").rstrip("/")
+    ollama_url = os.environ.get(
+        "AI3D_OLLAMA_URL",
+        os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434"),
+    ).rstrip("/")
     if not ollama_url.startswith(("http://", "https://")):
         raise ValueError("AI3D_OLLAMA_URL debe comenzar por http:// o https://.")
 
@@ -34,7 +37,10 @@ def load_settings() -> Settings:
 
     return Settings(
         ollama_url=ollama_url,
-        ollama_model=os.environ.get("AI3D_OLLAMA_MODEL", "llama3.2"),
+        ollama_model=os.environ.get(
+            "AI3D_OLLAMA_MODEL",
+            os.environ.get("OLLAMA_MODEL", "llama3.2"),
+        ),
         blender_executable=os.environ.get("AI3D_BLENDER_EXECUTABLE", "blender"),
         output_dir=output_dir,
         execution_timeout_seconds=timeout,

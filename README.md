@@ -39,10 +39,14 @@ y no incluyen rutas específicas de una máquina:
 | `AI3D_OUTPUT_DIR` | `outputs` | Carpeta para `.blend`, `.png` y el registro |
 | `AI3D_EXECUTION_TIMEOUT_SECONDS` | `300` | Tiempo máximo para cada llamada externa, de 1 a 3600 segundos |
 
+También se aceptan `OLLAMA_BASE_URL` y `OLLAMA_MODEL` como nombres alternativos.
+Si se definen ambas variantes, las variables `AI3D_*` tienen prioridad.
+
 Ejemplo para una sesión de PowerShell:
 
 ```powershell
-$env:AI3D_OLLAMA_MODEL = "llama3.2"
+$env:OLLAMA_MODEL = "qwen2.5-coder:3b"
+$env:OLLAMA_BASE_URL = "http://localhost:11434"
 py main.py
 ```
 
