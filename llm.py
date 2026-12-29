@@ -22,6 +22,11 @@ class OllamaClient:
             ],
             "format": "json",
             "stream": False,
+            "options": {
+                "temperature": 0.2,
+                "repeat_penalty": 1.1,
+                "num_predict": 4096,
+            },
         }
         request = Request(
             self.base_url + "/api/chat",

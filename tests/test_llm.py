@@ -40,4 +40,6 @@ def test_ollama_client_requests_json_chat(monkeypatch):
     assert captured["request"]["model"] == "local-model"
     assert captured["request"]["format"] == "json"
     assert captured["request"]["stream"] is False
+    assert captured["request"]["options"]["temperature"] == 0.2
+    assert captured["request"]["options"]["num_predict"] == 4096
     assert captured["request"]["messages"][1]["content"] == "make a robot"
